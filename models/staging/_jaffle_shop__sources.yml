@@ -1,0 +1,42 @@
+sources:
+  - name: jaffle_shop
+    description: Raw operational data from the Jaffle Shop POS, loaded from S3.
+    database: raw
+    schema: jaffle_shop
+    config:
+      freshness:
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 48, period: hour}
+      loaded_at_field: _loaded_at
+    tables:
+      - name: customers
+        description: One row per customer.
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
+      - name: orders
+        description: One row per order. Amounts are in cents.
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
+      - name: order_items
+        config:
+          freshness: null          # no load timestamp on this table
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
+      - name: products
+        config:
+          freshness: null
+        columns:
+          - name: sku
+            data_tests: [unique, not_null]
+      - name: supplies
+        config:
+          freshness: null
+      - name: stores
+        config:
+          freshness: null
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
