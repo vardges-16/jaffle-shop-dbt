@@ -1,3 +1,4 @@
+{{ config(event_time='ordered_at') }}
 with orders as (
     select * from {{ ref('stg_orders') }}
 ),
