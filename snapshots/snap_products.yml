@@ -1,0 +1,10 @@
+snapshots:
+  - name: snap_products
+    relation: source('jaffle_shop', 'products')
+    description: SCD2 history of the product catalogue (price and name changes).
+    config:
+      schema: snapshots
+      unique_key: sku
+      strategy: check
+      check_cols: [price, name]
+      hard_deletes: invalidate

@@ -39,7 +39,22 @@ models:
   jaffle_shop:
     staging:
       +materialized: view
+      +schema: staging
     intermediate:
       +materialized: ephemeral
     marts:
       +materialized: table
+      core:
+        +schema: core
+      finance:
+        +schema: finance
+        +tags: ['finance']
+      marketing:
+        +schema: marketing
+        +grants: {select: ['reporter']}
+
+vars:
+  calendar_end: '2031-01-01'
+
+on-run-end:
+  - "{{ log('Run finished for target ' ~ target.name, info=true) }}"

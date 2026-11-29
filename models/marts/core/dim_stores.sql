@@ -1,3 +1,4 @@
+{{ config(post_hook="comment on table {{ this }} is 'Built by dbt at {{ run_started_at }}'") }}
 with stores as (
     select * from {{ ref('stg_stores') }}
 ),
@@ -13,6 +14,7 @@ select
     s.tax_rate,
     s.opened_date,
     o.first_order_date,
+    '{{ env_var("DBT_COMPANY_NAME", "unknown") }}' as company
     coalesce(o.lifetime_orders, 0)  as lifetime_orders,
     coalesce(o.lifetime_revenue, 0) as lifetime_revenue
 from stores s
