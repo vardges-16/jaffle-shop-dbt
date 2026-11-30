@@ -1,0 +1,5 @@
+models:
+  - name: agg_store_monthly_revenue
+    config:
+      access: private
+      group: finance
