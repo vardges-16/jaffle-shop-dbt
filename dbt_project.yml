@@ -44,6 +44,7 @@ models:
       +materialized: ephemeral
     marts:
       +materialized: table
+      +grants: {select: ['reporter']}
       core:
         +schema: core
       finance:
@@ -51,10 +52,3 @@ models:
         +tags: ['finance']
       marketing:
         +schema: marketing
-        +grants: {select: ['reporter']}
-
-vars:
-  calendar_end: '2031-01-01'
-
-on-run-end:
-  - "{{ log('Run finished for target ' ~ target.name, info=true) }}"

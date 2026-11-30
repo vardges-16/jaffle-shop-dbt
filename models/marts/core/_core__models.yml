@@ -19,6 +19,8 @@ models:
                 max_value: 1000
               config:
                 severity: warn
+      - name: order_margin
+        description: '{{ doc("order_margin") }}'
     data_tests:
       - dbt_utils.expression_is_true:
           arguments:
@@ -35,14 +37,16 @@ models:
         data_tests:
           - unique:
               config:
-                where: "ordered_at >= '2022-01-01'"   # only scan recent rows; adjust to your data's last year
+                where: "ordered_at >= '2022-01-01'"
           - not_null
 
   - name: dim_customers
+    description: One row per customer with lifetime order metrics.
     columns:
       - name: customer_id
         data_tests: [unique, not_null]
       - name: customer_type
+        description: '{{ doc("customer_type") }}'
         data_tests:
           - accepted_values:
               arguments:
