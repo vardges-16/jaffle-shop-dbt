@@ -1,0 +1,9 @@
+groups:
+  - name: customer_analytics
+    owner:
+      name: Customer Analytics
+      email: customer-analytics@example.com
+  - name: finance
+    owner:
+      name: Finance Analytics
+      email: finance-analytics@example.com

@@ -42,10 +42,39 @@ models:
 
   - name: dim_customers
     description: One row per customer with lifetime order metrics.
+    config:
+      contract: {enforced: true}
+      access: public
+      group: customer_analytics
+    latest_version: 2
+    versions:
+      - v: 2
+        columns:
+          - include: all
+            exclude: [lifetime_margin]
+      - v: 1
+        deprecation_date: 2027-06-30
     columns:
       - name: customer_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+          - type: primary_key
         data_tests: [unique, not_null]
+      - name: customer_name
+        data_type: varchar
+      - name: first_ordered_at
+        data_type: timestamp_ntz
+      - name: last_ordered_at
+        data_type: timestamp_ntz
+      - name: lifetime_orders
+        data_type: number
+      - name: lifetime_spend
+        data_type: number(38,2)
+      - name: lifetime_margin
+        data_type: number(38,2)
       - name: customer_type
+        data_type: varchar
         description: '{{ doc("customer_type") }}'
         data_tests:
           - accepted_values:
