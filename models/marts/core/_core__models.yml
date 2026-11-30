@@ -1,0 +1,59 @@
+models:
+  - name: fct_orders
+    description: One row per order with totals, item mix and margin.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_total
+        data_tests:
+          - not_negative
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1000
+              config:
+                severity: warn
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "abs(order_total - (subtotal + tax_paid)) <= 0.01"
+          config:
+            severity: error
+            warn_if: ">0"
+            error_if: ">100"
+            store_failures: true
+
+  - name: fct_order_items
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique:
+              config:
+                where: "ordered_at >= '2022-01-01'"   # only scan recent rows; adjust to your data's last year
+          - not_null
+
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: customer_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['prospect', 'new', 'returning']
+
+  - name: dim_products
+    columns:
+      - name: product_sku
+        data_tests: [unique, not_null]
+
+  - name: dim_stores
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
