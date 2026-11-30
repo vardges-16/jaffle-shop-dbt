@@ -1,0 +1,14 @@
+exposures:
+  - name: executive_dashboard
+    label: Executive revenue dashboard
+    type: dashboard
+    maturity: high
+    url: https://bi.example.com/dashboards/exec-revenue
+    description: Weekly revenue, margin and customer mix for the leadership team.
+    owner:
+      name: Finance Analytics
+      email: finance-analytics@example.com
+    depends_on:
+      - ref('fct_orders')
+      - ref('dim_customers')
+      - ref('dim_stores')
