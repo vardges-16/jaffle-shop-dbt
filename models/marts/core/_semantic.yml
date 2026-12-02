@@ -1,0 +1,67 @@
+models:
+  - name: metricflow_time_spine
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+
+semantic_models:
+  - name: orders
+    description: Order facts for metrics.
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: ordered_at
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+      - name: store
+        type: foreign
+        expr: store_id
+    dimensions:
+      - name: ordered_at
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: order_total
+        agg: sum
+      - name: order_margin
+        agg: sum
+      - name: order_count
+        expr: 1
+        agg: sum
+
+metrics:
+  - name: revenue
+    label: Revenue
+    type: simple
+    type_params:
+      measure: order_total
+  - name: orders
+    label: Orders
+    type: simple
+    type_params:
+      measure: order_count
+  - name: average_order_value
+    label: Average order value
+    type: ratio
+    type_params:
+      numerator: revenue
+      denominator: orders
+  - name: margin_pct
+    label: Margin %
+    type: ratio
+    type_params:
+      numerator:
+        name: order_margin_metric
+      denominator: revenue
+  - name: order_margin_metric
+    label: Order margin
+    type: simple
+    type_params:
+      measure: order_margin
